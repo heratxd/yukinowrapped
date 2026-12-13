@@ -71,6 +71,23 @@
   `telegram.bundle.js.LICENSE.txt`)
 - `deploy/Caddyfile.wrapped.snippet` — блок Caddy для домена (корень и заголовки)
 
+## Быстрая установка
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.sh | sh
+```
+
+Скачивает репозиторий с GitHub и раскладывает фронт в `/var/www/yukino-wrapped`.
+Настройка через env:
+
+| Переменная | По умолчанию | Что значит |
+|---|---|---|
+| `TARGET_DIR` | `/var/www/yukino-wrapped` | Куда ставить файлы |
+| `DOMAIN` | `wrapped.yukino.my` | Домен для блока Caddy |
+| `INSTALL_CADDY=1` | — | Дописать блок в Caddyfile, провалидировать и перезагрузить Caddy |
+
+Пример: `curl -fsSL https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.sh | DOMAIN=example.com INSTALL_CADDY=1 sh`
+
 ## Деплой
 
 Скопировать файлы в корень сайта и подключить сниппет из
