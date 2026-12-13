@@ -70,23 +70,41 @@
   (`telegram.bundle.js`, лицензионные уведомления — в
   `telegram.bundle.js.LICENSE.txt`)
 - `deploy/Caddyfile.wrapped.snippet` — блок Caddy для домена (корень и заголовки)
+- `install.sh` / `install.ps1` — установка одной командой (Linux/macOS и Windows)
 
 ## Быстрая установка
+
+Linux / macOS:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.sh | sh
 ```
 
-Скачивает репозиторий с GitHub и раскладывает фронт в `/var/www/yukino-wrapped`.
-Настройка через env:
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.ps1 | iex
+```
+
+Скачивает репозиторий с GitHub и раскладывает фронт в `/var/www/yukino-wrapped`
+(на Windows — в `C:\inetpub\wwwroot\yukino-wrapped`, если есть, иначе в `%USERPROFILE%\yukino-wrapped`).
+Настройка через env (`TARGET_DIR`, `DOMAIN`, `INSTALL_CADDY=1`):
 
 | Переменная | По умолчанию | Что значит |
 |---|---|---|
-| `TARGET_DIR` | `/var/www/yukino-wrapped` | Куда ставить файлы |
+| `TARGET_DIR` | см. выше | Куда ставить файлы |
 | `DOMAIN` | `wrapped.yukino.my` | Домен для блока Caddy |
-| `INSTALL_CADDY=1` | — | Дописать блок в Caddyfile, провалидировать и перезагрузить Caddy |
+| `INSTALL_CADDY=1` | — | Дописать блок в Caddyfile и провалидировать его (на Linux также перезагружается Caddy через systemctl, на macOS/Windows перезагрузка вручную) |
 
-Пример: `curl -fsSL https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.sh | DOMAIN=example.com INSTALL_CADDY=1 sh`
+Примеры:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.sh | DOMAIN=example.com INSTALL_CADDY=1 sh
+```
+
+```powershell
+$env:DOMAIN = 'example.com'; $env:INSTALL_CADDY = '1'; irm https://raw.githubusercontent.com/heratxd/yukinowrapped/main/install.ps1 | iex
+```
 
 ## Деплой
 

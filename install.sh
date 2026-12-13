@@ -14,7 +14,7 @@ echo "Installing Yukino Wrapped -> $TARGET_DIR (domain: $DOMAIN)"
 command -v curl >/dev/null 2>&1 || { echo "error: curl is required" >&2; exit 1; }
 command -v tar >/dev/null 2>&1 || { echo "error: tar is required" >&2; exit 1; }
 
-TMP="$(mktemp -d)"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/yukino-wrapped.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT INT TERM
 
 curl -fsSL "$TARBALL_URL" -o "$TMP/repo.tar.gz"
@@ -39,10 +39,15 @@ if [ "${INSTALL_CADDY:-0}" = "1" ]; then
         "$SRC/deploy/Caddyfile.wrapped.snippet" >> "$CADDYFILE"
     echo "Caddy block for $DOMAIN appended to $CADDYFILE"
     if command -v caddy >/dev/null 2>&1; then
-      if caddy validate --config "$CADDYFILE" && systemctl reload caddy; then
-        echo "Caddy validated and reloaded"
+      if caddy validate --config "$CADDYFILE"; then
+        if command -v systemctl >/dev/null 2>&1; then
+          systemctl reload caddy && echo "Caddy validated and reloaded" \
+            || echo "warning: systemctl reload failed — reload Caddy manually" >&2
+        else
+          echo "Caddy validated. Reload Caddy manually to apply (no systemctl here)."
+        fi
       else
-        echo "warning: caddy validate/reload failed — check $CADDYFILE" >&2
+        echo "warning: caddy validate failed — check $CADDYFILE" >&2
       fi
     fi
   else
