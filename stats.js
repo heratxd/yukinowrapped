@@ -63,10 +63,22 @@ function analyze(raw) {
  const pi=raw?.personal_information??{};
  const myName=[pi.first_name,pi.last_name].filter(Boolean).join(' ').trim().toLowerCase();
  const myUsername=String(pi.username??'').replace(/^@/,'').toLowerCase();
+ // Чаты, где ты сам ничего не отправлял в этом году, в отчёт не попадают (кроме каналов).
+ const activeKeys=new Set();
+ if(hasSelf){
+  for(const [id,chat] of chats.entries()){
+   if(chatKind(chat?.type)==='channel')continue;
+   for(const m of Array.isArray(chat?.messages)?chat.messages:[]){
+    if(m?.type==='message'&&m.from_id==='user'+me)activeKeys.add(id+':'+new Date(date(m)).getUTCFullYear());
+   }
+  }
+ }
  for(const [id,chat] of chats.entries()){
   const kind=chatKind(chat?.type);
   for(const m of Array.isArray(chat?.messages)?chat.messages:[]){
    if(m?.type!=='message')continue;
+   const ms=date(m);
+   if(hasSelf&&kind!=='channel'&&!activeKeys.has(id+':'+new Date(ms).getUTCFullYear()))continue;
    let fromMe=hasSelf&&m.from_id==='user'+me;
    if(kind==='channel'&&hasSelf){
     const author=typeof m.author==='string'?m.author.trim().toLowerCase():'';
@@ -75,7 +87,7 @@ function analyze(raw) {
     fromMe=true;
    }
    const flags=mediaFlags(m);
-   c.add(id,date(m),{fromMe,voice:flags.voice,videoNote:flags.videoNote,kind});
+   c.add(id,ms,{fromMe,voice:flags.voice,videoNote:flags.videoNote,kind});
   }
  }
  return c.summary();
