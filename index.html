@@ -1,0 +1,37 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Итоги года в Telegram. История остаётся на твоём устройстве."><title>Telegram Wrapped · Yukino</title><link rel="stylesheet" href="style.css"><script defer src="stats.js"></script><script defer src="app.js"></script></head><body>
+<header><a href="./" class="brand">Yukino<span> / </span>Wrapped</a><span class="flag"><i></i> Локальная обработка</span></header>
+<main>
+<section class="hero" id="intro"><div class="edition">YUKINO / ГОДОВОЙ ОТЧЁТ</div>
+<h1>Твой год<br><em>в Telegram.</em></h1>
+<p class="lede">Сколько сообщений, какой месяц был самым шумным и сколько дней подряд ты был на связи.</p>
+<div class="action"><label for="file" class="primary"><span>Выбрать JSON</span><span aria-hidden="true">↗</span></label><input type="file" id="file" accept=".json,application/json"><a class="quiet login-link" href="/telegram/">Войти через Telegram</a><button id="demo" type="button" class="quiet">Посмотреть пример</button></div>
+<p id="status" role="status"></p>
+<div class="help"><details><summary>Где взять JSON?</summary><p>В Telegram Desktop: <b>Настройки → Продвинутые настройки → Экспорт данных из Telegram</b>. Выбери нужные чаты, формат JSON и отключи фото и видео. Можно также экспортировать один чат через его меню. Выбери полученный <code>result.json</code>.</p></details>
+
+</div></section>
+<section class="report" id="report" hidden aria-label="Отчёт">
+<div class="report-head"><div><p class="edition" id="source"></p><h2>Твой <span id="report-year"></span></h2></div><div class="year-control"><label for="year">Год</label><select id="year"></select></div></div>
+<p id="coverage"></p>
+<div class="metrics">
+<div class="metric total"><span>Сообщений в истории</span><strong id="total"></strong></div>
+<div class="metric"><span>Твоих сообщений</span><strong id="sent"></strong></div>
+<div class="metric"><span>Чатов с сообщениями</span><strong id="chats"></strong></div>
+<div class="metric"><span>Активных дней</span><strong id="days"></strong></div>
+<div class="metric"><span>Дней подряд</span><strong id="streak"></strong></div>
+<div class="metric"><span>Пик за день</span><strong id="peak"></strong></div>
+</div>
+<h3 class="sent-title">Отправлено тобой</h3>
+<div class="metrics sent-metrics">
+<div class="metric total"><span>Всего отправлено</span><strong id="total-sent"></strong></div>
+<div class="metric"><span>Голосовых отправлено</span><strong id="voice-sent"></strong></div>
+<div class="metric"><span>Кружков отправлено</span><strong id="video-sent"></strong></div>
+<div class="metric"><span>В личных сообщениях</span><strong id="sent-pm"></strong></div>
+<div class="metric"><span>В группах</span><strong id="sent-groups"></strong></div>
+<div class="metric"><span>В каналах (от своего имени)</span><strong id="sent-channels"></strong></div>
+</div>
+<p class="sent-note">В каналах учитываются только сообщения, отправленные тобой от своего имени, а не все посты канала.</p>
+<div class="panels"><article><h3>Месяцы</h3><p id="top-month"></p><div class="bars" id="months"></div></article><article><h3>Часы</h3><p id="top-hour"></p><div class="hours" id="hours"></div></article></div>
+<div class="report-actions"><button id="save" type="button" class="primary">Скачать карточку PNG ↓</button><button id="clear" type="button" class="quiet">Очистить отчёт</button></div>
+</section></main>
+<footer><span>Без аккаунта Yukino, отправки файлов и аналитики.</span><span>Сайт не хранит историю. Обычное соединение с сайтом всё равно видно хостингу.</span></footer>
+</body></html>

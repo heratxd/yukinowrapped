@@ -1,0 +1,5 @@
+*.bak
+*.pre-*.bak
+yukino-gramjs.zip
+.env*
+node_modules/

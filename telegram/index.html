@@ -1,0 +1,51 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Итоги года в Telegram. История остаётся на твоём устройстве."><title>Вход в Telegram · Yukino Wrapped</title><link rel="stylesheet" href="/style.css"><script defer src="/stats.js"></script><script defer src="/app.js"></script><link rel="stylesheet" href="/telegram/auth.css"><script defer src="/telegram/telegram.bundle.js"></script></head><body>
+<header><a href="/" class="brand">Yukino<span> / </span>Wrapped</a><span class="flag"><i></i> Локальная обработка</span></header>
+<main>
+<section class="hero login" id="intro">
+<p class="edition">YUKINO / ЛОКАЛЬНЫЙ ВХОД</p>
+<h1>Вход<br><em>в Telegram.</em></h1>
+<p class="lede">Браузер соединяется напрямую с Telegram. Yukino не получает номер, код, пароль и историю. Сессия не сохраняется на этом устройстве.</p>
+<p class="privacy-note">Доверяй только адресу <b>wrapped.yukino.my</b>. Никому не пересылай код, пароль или QR. Не хочешь вводить ничего на сайте? <a href="/">Используй JSON без входа</a>.</p>
+<fieldset id="tg-config" disabled>
+<legend>Параметры доступа</legend>
+<p>Приложение Telegram уже встроено — api_id/api_hash вводить не нужно.</p>
+<div class="login-grid">
+<label>API ID<input id="tg-key" inputmode="numeric" autocomplete="off" maxlength="10" spellcheck="false" value="2040"></label>
+<label>API hash<input id="tg-hash" type="password" autocomplete="off" maxlength="32" spellcheck="false" value="b18441a1ff607e10a989891a5462e627"></label>
+<label>Год<input id="tg-year" type="number" min="2013" max="2100"></label>
+<label>Телефон <span>(только для кода)</span><input id="tg-phone" type="tel" autocomplete="off" placeholder="+…"></label>
+</div>
+<p>Читаем все диалоги за выбранный год, без ботов. В каналах считаем только твои сообщения от своего имени. Сообщения не меняем и ничего не публикуем. Полный проход может занять много времени.</p>
+<div class="action"><button class="primary" id="tg-qr-btn" type="button">Показать QR</button><button class="quiet" id="tg-code-btn" type="button">Получить код</button></div>
+</fieldset>
+<p id="tg-status" role="status">Если вход не загрузится, <a href="/">вернись к импорту JSON</a>.</p>
+<div id="tg-qr" hidden><canvas id="tg-canvas" width="232" height="232" aria-label="Одноразовый QR для входа в Telegram"></canvas></div>
+<div id="tg-challenge" hidden><label for="tg-answer" id="tg-answer-label">Код входа</label><div class="action"><input type="password" id="tg-answer" autocomplete="off"><button id="tg-answer-btn" type="button" class="primary">Продолжить</button></div></div>
+<button id="tg-cancel" type="button" class="quiet" hidden>Отменить вход</button>
+<p id="status" role="status"></p>
+</section><section class="report" id="report" hidden aria-label="Отчёт">
+<div class="report-head"><div><p class="edition" id="source"></p><h2>Твой <span id="report-year"></span></h2></div><div class="year-control"><label for="year">Год</label><select id="year"></select></div></div>
+<p id="coverage"></p>
+<div class="metrics">
+<div class="metric total"><span>Сообщений в истории</span><strong id="total"></strong></div>
+<div class="metric"><span>Твоих сообщений</span><strong id="sent"></strong></div>
+<div class="metric"><span>Чатов с сообщениями</span><strong id="chats"></strong></div>
+<div class="metric"><span>Активных дней</span><strong id="days"></strong></div>
+<div class="metric"><span>Дней подряд</span><strong id="streak"></strong></div>
+<div class="metric"><span>Пик за день</span><strong id="peak"></strong></div>
+</div>
+<h3 class="sent-title">Отправлено тобой</h3>
+<div class="metrics sent-metrics">
+<div class="metric total"><span>Всего отправлено</span><strong id="total-sent"></strong></div>
+<div class="metric"><span>Голосовых отправлено</span><strong id="voice-sent"></strong></div>
+<div class="metric"><span>Кружков отправлено</span><strong id="video-sent"></strong></div>
+<div class="metric"><span>В личных сообщениях</span><strong id="sent-pm"></strong></div>
+<div class="metric"><span>В группах</span><strong id="sent-groups"></strong></div>
+<div class="metric"><span>В каналах (от своего имени)</span><strong id="sent-channels"></strong></div>
+</div>
+<p class="sent-note">В каналах учитываются только сообщения, отправленные тобой от своего имени, а не все посты канала.</p>
+<div class="panels"><article><h3>Месяцы</h3><p id="top-month"></p><div class="bars" id="months"></div></article><article><h3>Часы</h3><p id="top-hour"></p><div class="hours" id="hours"></div></article></div>
+<div class="report-actions"><button id="save" type="button" class="primary">Скачать карточку PNG ↓</button><button id="clear" type="button" class="quiet">Очистить отчёт</button></div>
+</section></main>
+<footer><span>Без аккаунта Yukino, отправки файлов и аналитики.</span><span>Сайт не хранит историю. Обычное соединение с сайтом всё равно видно хостингу.</span></footer>
+</body></html>

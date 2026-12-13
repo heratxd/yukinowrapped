@@ -1,0 +1,25 @@
+wrapped.yukino.my {
+    root * /var/www/yukino-wrapped
+    request_header -Cookie
+    header {
+
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+    }
+    @tg path /telegram /telegram/*
+    @plain not path /telegram /telegram/*
+    header @tg {
+        Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src wss://pluto.web.telegram.org/apiws wss://venus.web.telegram.org/apiws wss://aurora.web.telegram.org/apiws wss://vesta.web.telegram.org/apiws wss://flora.web.telegram.org/apiws; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+        Cache-Control "no-store"
+    }
+    header @plain {
+        Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+        Cache-Control "no-cache"
+    }
+    @wrong not method GET HEAD
+    respond @wrong 405
+    file_server
+}
