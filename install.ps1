@@ -27,12 +27,21 @@ try {
         throw 'Unexpected archive layout'
     }
 
-    New-Item -ItemType Directory -Path (Join-Path $TargetDir 'telegram') -Force | Out-Null
-    @('index.html', 'app.js', 'stats.js', 'worker.js', 'style.css') | ForEach-Object {
-        Copy-Item -Path (Join-Path $Src.FullName $_) -Destination $TargetDir -Force
+    $Manifest = Join-Path $Src.FullName 'deploy/install-files.txt'
+    $Files = Get-Content -LiteralPath $Manifest
+    if (-not $Files) { throw 'Missing install manifest' }
+    foreach ($File in $Files) {
+        if ($File -notmatch '^[A-Za-z0-9_./-]+$' -or $File.StartsWith('/') -or $File.Contains('..')) {
+            throw 'Invalid asset path'
+        }
+        if (-not (Test-Path -LiteralPath (Join-Path $Src.FullName $File) -PathType Leaf)) {
+            throw "Missing asset: $File"
+        }
     }
-    @('index.html', 'auth.css', 'telegram.bundle.js', 'telegram.bundle.js.LICENSE.txt') | ForEach-Object {
-        Copy-Item -Path (Join-Path $Src.FullName "telegram\$_") -Destination (Join-Path $TargetDir 'telegram') -Force
+    foreach ($File in $Files) {
+        $Destination = Join-Path $TargetDir $File
+        New-Item -ItemType Directory -Path (Split-Path -Parent $Destination) -Force | Out-Null
+        Copy-Item -LiteralPath (Join-Path $Src.FullName $File) -Destination $Destination -Force
     }
     Write-Host "Front installed to $TargetDir"
 

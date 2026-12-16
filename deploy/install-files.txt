@@ -1,0 +1,12 @@
+app.js
+app-l10n1.js
+stats.js
+worker.js
+style.css
+style-l10n1.css
+wrapped-locale.js
+telegram/auth.css
+telegram/telegram.l10n1.bundle.js
+telegram/telegram.bundle.js.LICENSE.txt
+telegram/index.html
+index.html

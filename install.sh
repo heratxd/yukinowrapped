@@ -23,13 +23,17 @@ tar -xzf "$TMP/repo.tar.gz" -C "$TMP/x"
 SRC="$(find "$TMP/x" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
 [ -n "$SRC" ] && [ -f "$SRC/index.html" ] || { echo "error: unexpected archive layout" >&2; exit 1; }
 
-mkdir -p "$TARGET_DIR/telegram"
-for f in index.html app.js stats.js worker.js style.css; do
-  cp "$SRC/$f" "$TARGET_DIR/$f"
-done
-cp "$SRC/telegram/index.html" "$SRC/telegram/auth.css" \
-   "$SRC/telegram/telegram.bundle.js" "$SRC/telegram/telegram.bundle.js.LICENSE.txt" \
-   "$TARGET_DIR/telegram/"
+MANIFEST="$SRC/deploy/install-files.txt"
+[ -f "$MANIFEST" ] || { echo "error: missing install manifest" >&2; exit 1; }
+while IFS= read -r f; do
+  case "$f" in ''|/*|*..*|*[!A-Za-z0-9_./-]*) echo "error: invalid asset path" >&2; exit 1 ;; esac
+  [ -f "$SRC/$f" ] || { echo "error: missing asset: $f" >&2; exit 1; }
+done < "$MANIFEST"
+while IFS= read -r f; do
+  dst="$TARGET_DIR/$f"
+  mkdir -p "$(dirname "$dst")"
+  cp "$SRC/$f" "$dst"
+done < "$MANIFEST"
 echo "Front installed to $TARGET_DIR"
 
 if [ "${INSTALL_CADDY:-0}" = "1" ]; then
